@@ -7,7 +7,7 @@ names and descriptions say almost the same thing. `toolclash` finds those pairs,
 several, rewrites the descriptions so the difference comes first, and tells you which clashes cannot be fixed in a spec
 at all.
 
-- Python 3.9+, standard library only (`PyYAML` optional for YAML specs)
+- Python 3.10+, standard library only (`PyYAML` optional for YAML specs)
 - Runs locally. Nothing is sent anywhere. No LLM or API key needed.
 - MIT license
 
