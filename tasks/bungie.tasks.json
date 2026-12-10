@@ -1,0 +1,97 @@
+[
+ {
+  "task": "Look up the Destiny player whose Bungie name is 'Datto#1234'",
+  "expect": [
+   "Destiny2.SearchDestinyPlayerByBungieName"
+  ]
+ },
+ {
+  "task": "Move my exotic rifle from the vault to my Hunter",
+  "expect": [
+   "Destiny2.TransferItem"
+  ]
+ },
+ {
+  "task": "Put on this helmet for my Warlock",
+  "expect": [
+   "Destiny2.EquipItem",
+   "Destiny2.EquipItems"
+  ]
+ },
+ {
+  "task": "Grab the engram that's stuck in the Postmaster",
+  "expect": [
+   "Destiny2.PullFromPostmaster"
+  ]
+ },
+ {
+  "task": "Show the match report for activity 1234567890",
+  "expect": [
+   "Destiny2.GetPostGameCarnageReport"
+  ]
+ },
+ {
+  "task": "Kick player 4611686018 out of our clan",
+  "expect": [
+   "GroupV2.KickMember"
+  ]
+ },
+ {
+  "task": "Accept everyone who applied to join our clan",
+  "expect": [
+   "GroupV2.ApproveAllPending"
+  ]
+ },
+ {
+  "task": "Find clans with 'Thai' in their name",
+  "expect": [
+   "GroupV2.GroupSearch",
+   "GroupV2.GetGroupByName",
+   "GroupV2.GetGroupByNameV2"
+  ]
+ },
+ {
+  "task": "Lock this weapon so I don't dismantle it by accident",
+  "expect": [
+   "Destiny2.SetItemLockState"
+  ]
+ },
+ {
+  "task": "What is Xur selling right now?",
+  "expect": [
+   "Destiny2.GetPublicVendors",
+   "Destiny2.GetVendors",
+   "Destiny2.GetVendor"
+  ]
+ },
+ {
+  "task": "Send a friend request to user 1234",
+  "expect": [
+   "Social.IssueFriendRequest"
+  ]
+ },
+ {
+  "task": "Get the latest version of the game data database file",
+  "expect": [
+   "Destiny2.GetDestinyManifest"
+  ]
+ },
+ {
+  "task": "Report a cheater I met in my last Crucible match",
+  "expect": [
+   "Destiny2.ReportOffensivePostGameCarnageReportPlayer"
+  ]
+ },
+ {
+  "task": "Show me which exotic weapons my character has used most",
+  "expect": [
+   "Destiny2.GetUniqueWeaponHistory"
+  ]
+ },
+ {
+  "task": "Save my currently equipped gear as a loadout",
+  "expect": [
+   "Destiny2.SnapshotLoadout"
+  ]
+ }
+]

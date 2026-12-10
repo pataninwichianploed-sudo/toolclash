@@ -1,0 +1,92 @@
+[
+ {
+  "task": "Get the profit and loss statement for this company",
+  "expect": [
+   "get-profit-and-loss"
+  ]
+ },
+ {
+  "task": "Who owes us money and for how long?",
+  "expect": [
+   "get-aged-debtors-report"
+  ]
+ },
+ {
+  "task": "Record that the customer paid invoice INV-22",
+  "expect": [
+   "create-payment"
+  ]
+ },
+ {
+  "task": "Download invoice INV-9 as a PDF",
+  "expect": [
+   "Download-invoice-pdf"
+  ]
+ },
+ {
+  "task": "Add a new vendor we buy supplies from",
+  "expect": [
+   "create-supplier"
+  ]
+ },
+ {
+  "task": "Cancel bill B-77 that was entered twice",
+  "expect": [
+   "delete-bill"
+  ]
+ },
+ {
+  "task": "Show the company's assets and liabilities",
+  "expect": [
+   "get-balance-sheet"
+  ]
+ },
+ {
+  "task": "Which fields are required to create an invoice in this accounting system?",
+  "expect": [
+   "get-create-update-invoices-model"
+  ]
+ },
+ {
+  "task": "Move 500 dollars between two of our bank accounts",
+  "expect": [
+   "create-transfer"
+  ]
+ },
+ {
+  "task": "Attach the receipt scan to bill B-12",
+  "expect": [
+   "upload-bill-attachments"
+  ]
+ },
+ {
+  "task": "Post a manual journal entry to fix a mistake",
+  "expect": [
+   "create-journal-entry"
+  ]
+ },
+ {
+  "task": "List the VAT rates set up in the books",
+  "expect": [
+   "list-tax-rates"
+  ]
+ },
+ {
+  "task": "Pull fresh data from the accounting software now",
+  "expect": [
+   "post-sync-info"
+  ]
+ },
+ {
+  "task": "Issue a refund note to a customer for returned goods",
+  "expect": [
+   "create-credit-note"
+  ]
+ },
+ {
+  "task": "Show the chart of accounts",
+  "expect": [
+   "list-accounts"
+  ]
+ }
+]

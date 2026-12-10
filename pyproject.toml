@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toolclash"
+version = "0.1.0"
+description = "Find API operations and tools an AI agent will confuse, and rewrite their descriptions so it stops confusing them."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["openapi", "llm", "agents", "tool-calling", "mcp", "lint"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.optional-dependencies]
+yaml = ["PyYAML"]
+
+[project.scripts]
+toolclash = "toolclash.cli:main"
+
+[tool.setuptools]
+packages = ["toolclash"]

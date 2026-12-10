@@ -1,0 +1,180 @@
+[
+ {
+  "task": "Refund the payment ch_3Pq for the full amount",
+  "expect": [
+   "PostRefunds",
+   "PostChargesChargeRefunds",
+   "PostChargesChargeRefund"
+  ],
+  "args": {
+   "charge": "ch_3Pq"
+  }
+ },
+ {
+  "task": "Add a new customer named Somchai with email somchai@example.com",
+  "expect": [
+   "PostCustomers"
+  ],
+  "args": {
+   "email": "somchai@example.com",
+   "name": "Somchai"
+  }
+ },
+ {
+  "task": "Cancel the subscription sub_99 right now",
+  "expect": [
+   "DeleteSubscriptionsSubscriptionExposedId"
+  ],
+  "args": {
+   "subscription_exposed_id": "sub_99"
+  }
+ },
+ {
+  "task": "Show me how much money is in my Stripe account",
+  "expect": [
+   "GetBalance"
+  ]
+ },
+ {
+  "task": "Find customers whose email ends with @acme.com",
+  "expect": [
+   "GetCustomersSearch"
+  ]
+ },
+ {
+  "task": "Void invoice in_77 because it was sent by mistake",
+  "expect": [
+   "PostInvoicesInvoiceVoid"
+  ],
+  "args": {
+   "invoice": "in_77"
+  }
+ },
+ {
+  "task": "Send invoice in_12 to the customer so they can pay it",
+  "expect": [
+   "PostInvoicesInvoiceSend"
+  ],
+  "args": {
+   "invoice": "in_12"
+  }
+ },
+ {
+  "task": "Make a 20% off coupon that lasts forever",
+  "expect": [
+   "PostCoupons"
+  ],
+  "args": {
+   "percent_off": 20,
+   "duration": "forever"
+  }
+ },
+ {
+  "task": "Temporarily stop collecting payments on subscription sub_5",
+  "expect": [
+   "PostSubscriptionsSubscriptionPause",
+   "PostSubscriptionsSubscriptionExposedId"
+  ],
+  "args": {
+   "subscription": "sub_5"
+  }
+ },
+ {
+  "task": "Create a hosted checkout page link I can share for product price price_1",
+  "expect": [
+   "PostPaymentLinks",
+   "PostCheckoutSessions"
+  ]
+ },
+ {
+  "task": "Capture the authorized PaymentIntent pi_44",
+  "expect": [
+   "PostPaymentIntentsIntentCapture"
+  ],
+  "args": {
+   "intent": "pi_44"
+  }
+ },
+ {
+  "task": "List all disputes so I can see chargebacks",
+  "expect": [
+   "GetDisputes"
+  ]
+ },
+ {
+  "task": "Accept the loss on dispute dp_8 and stop fighting it",
+  "expect": [
+   "PostDisputesDisputeClose"
+  ],
+  "args": {
+   "dispute": "dp_8"
+  }
+ },
+ {
+  "task": "Register https://example.com/hook to receive Stripe events",
+  "expect": [
+   "PostWebhookEndpoints"
+  ],
+  "args": {
+   "url": "https://example.com/hook"
+  }
+ },
+ {
+  "task": "Delete customer cus_1 and all their data",
+  "expect": [
+   "DeleteCustomersCustomer"
+  ],
+  "args": {
+   "customer": "cus_1"
+  }
+ },
+ {
+  "task": "Create a new product called Coffee Beans",
+  "expect": [
+   "PostProducts"
+  ],
+  "args": {
+   "name": "Coffee Beans"
+  }
+ },
+ {
+  "task": "Set a monthly price of 9.99 USD for product prod_7",
+  "expect": [
+   "PostPrices"
+  ],
+  "args": {
+   "product": "prod_7",
+   "currency": "usd",
+   "unit_amount": 999
+  }
+ },
+ {
+  "task": "Pay out 500 USD to my bank account",
+  "expect": [
+   "PostPayouts"
+  ],
+  "args": {
+   "amount": 50000,
+   "currency": "usd"
+  }
+ },
+ {
+  "task": "Which subscriptions does customer cus_2 have?",
+  "expect": [
+   "GetSubscriptions",
+   "GetCustomersCustomerSubscriptions"
+  ],
+  "args": {
+   "customer": "cus_2"
+  }
+ },
+ {
+  "task": "Give customer cus_3 a credit of 10 dollars on their account balance",
+  "expect": [
+   "PostCustomersCustomerBalanceTransactions"
+  ],
+  "args": {
+   "customer": "cus_3"
+  }
+ }
+]

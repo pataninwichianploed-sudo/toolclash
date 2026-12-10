@@ -1,0 +1,96 @@
+[
+ {
+  "task": "Turn on the 'newCheckout' feature flag in production",
+  "expect": [
+   "update-setting-value",
+   "replace-setting-value",
+   "update-setting-value-by-sdkkey",
+   "replace-setting-value-by-sdkkey"
+  ]
+ },
+ {
+  "task": "Create a new feature flag called darkMode",
+  "expect": [
+   "create-setting"
+  ]
+ },
+ {
+  "task": "Who changed our flags last week?",
+  "expect": [
+   "get-auditlogs",
+   "get-organization-auditlogs"
+  ]
+ },
+ {
+  "task": "Add a 'staging' environment to product P1",
+  "expect": [
+   "create-environment"
+  ]
+ },
+ {
+  "task": "Invite dev@example.com to the product team",
+  "expect": [
+   "invite-member"
+  ]
+ },
+ {
+  "task": "Get the SDK key for config C1 in production",
+  "expect": [
+   "get-sdk-keys"
+  ]
+ },
+ {
+  "task": "Remove the old 'beta' flag",
+  "expect": [
+   "delete-setting"
+  ]
+ },
+ {
+  "task": "Make a user segment for customers in Thailand",
+  "expect": [
+   "create-segment"
+  ]
+ },
+ {
+  "task": "Show all flags labelled with tag 'payments'",
+  "expect": [
+   "get-settings-by-tag"
+  ]
+ },
+ {
+  "task": "Which flags were deleted from config C1?",
+  "expect": [
+   "get-deleted-settings"
+  ]
+ },
+ {
+  "task": "Who am I logged in as?",
+  "expect": [
+   "get-me"
+  ]
+ },
+ {
+  "task": "Remove bob from the whole organization",
+  "expect": [
+   "delete-organization-member"
+  ]
+ },
+ {
+  "task": "Create a new product called Mobile App",
+  "expect": [
+   "create-product"
+  ]
+ },
+ {
+  "task": "Show current values of all flags in config C1 for production",
+  "expect": [
+   "get-setting-values"
+  ]
+ },
+ {
+  "task": "Rename config C1 to 'Web'",
+  "expect": [
+   "update-config"
+  ]
+ }
+]

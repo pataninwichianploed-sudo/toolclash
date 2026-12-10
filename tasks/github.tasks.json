@@ -1,0 +1,211 @@
+[
+ {
+  "task": "Open a bug report in octo/app titled 'Login fails'",
+  "expect": [
+   "issues/create"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app",
+   "title": "Login fails"
+  }
+ },
+ {
+  "task": "Reply 'Thanks, fixed!' on issue #42 in octo/app",
+  "expect": [
+   "issues/create-comment"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app",
+   "issue_number": 42,
+   "body": "Thanks, fixed!"
+  }
+ },
+ {
+  "task": "Close issue 7 in octo/app",
+  "expect": [
+   "issues/update"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app",
+   "issue_number": 7,
+   "state": "closed"
+  }
+ },
+ {
+  "task": "Merge pull request 15 in octo/app",
+  "expect": [
+   "pulls/merge"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app",
+   "pull_number": 15
+  }
+ },
+ {
+  "task": "Make my own copy of torvalds/linux under my account",
+  "expect": [
+   "repos/create-fork"
+  ],
+  "args": {
+   "owner": "torvalds",
+   "repo": "linux"
+  }
+ },
+ {
+  "task": "Star the repository vercel/next.js",
+  "expect": [
+   "activity/star-repo-for-authenticated-user"
+  ],
+  "args": {
+   "owner": "vercel",
+   "repo": "next.js"
+  }
+ },
+ {
+  "task": "Tag issue 3 in octo/app with the label 'bug'",
+  "expect": [
+   "issues/add-labels",
+   "issues/set-labels"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app",
+   "issue_number": 3
+  }
+ },
+ {
+  "task": "Publish version v1.2.0 of octo/app",
+  "expect": [
+   "repos/create-release"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app",
+   "tag_name": "v1.2.0"
+  }
+ },
+ {
+  "task": "Did the CI pass on octo/app? Show the recent workflow runs",
+  "expect": [
+   "actions/list-workflow-runs-for-repo"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app"
+  }
+ },
+ {
+  "task": "Run workflow run 123456 in octo/app again",
+  "expect": [
+   "actions/re-run-workflow",
+   "actions/re-run-workflow-failed-jobs"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app",
+   "run_id": 123456
+  }
+ },
+ {
+  "task": "Read the README.md file from octo/app",
+  "expect": [
+   "repos/get-content",
+   "repos/get-readme"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app"
+  }
+ },
+ {
+  "task": "Find code that calls 'parseConfig' across GitHub",
+  "expect": [
+   "search/code"
+  ],
+  "args": {
+   "q": "parseConfig"
+  }
+ },
+ {
+  "task": "Who is the GitHub user 'gaearon'?",
+  "expect": [
+   "users/get-by-username"
+  ],
+  "args": {
+   "username": "gaearon"
+  }
+ },
+ {
+  "task": "Share this snippet as a gist",
+  "expect": [
+   "gists/create"
+  ]
+ },
+ {
+  "task": "Permanently remove the repo octo/old-stuff",
+  "expect": [
+   "repos/delete"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "old-stuff"
+  }
+ },
+ {
+  "task": "Ask alice to review pull request 9 in octo/app",
+  "expect": [
+   "pulls/request-reviewers"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app",
+   "pull_number": 9
+  }
+ },
+ {
+  "task": "Show the latest commits on octo/app",
+  "expect": [
+   "repos/list-commits"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app"
+  }
+ },
+ {
+  "task": "Store an API token as an Actions secret named API_KEY in octo/app",
+  "expect": [
+   "actions/create-or-update-repo-secret"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app",
+   "secret_name": "API_KEY"
+  }
+ },
+ {
+  "task": "Create a new private repository called notes under my account",
+  "expect": [
+   "repos/create-for-authenticated-user"
+  ],
+  "args": {
+   "name": "notes",
+   "private": true
+  }
+ },
+ {
+  "task": "Give bob write access to octo/app",
+  "expect": [
+   "repos/add-collaborator"
+  ],
+  "args": {
+   "owner": "octo",
+   "repo": "app",
+   "username": "bob"
+  }
+ }
+]
