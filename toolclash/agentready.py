@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 import re
 import sys
@@ -112,6 +113,8 @@ CATEGORY_WEIGHTS = {
     "auth": 5,
     "ambiguity": 10,
 }
+# Categories that only make sense for HTTP APIs, skipped when the input is MCP tools.
+MCP_SKIP = {"responses", "errors", "examples", "auth"}
 CATEGORY_NAMES = {
     "naming": ("Naming", "การตั้งชื่อ"),
     "descriptions": ("Descriptions", "คำอธิบาย"),
@@ -133,16 +136,70 @@ STOP = set("the and for with this that from are you your will can its use used u
 # ---------------------------------------------------------------------------
 # Loading and $ref resolution
 # ---------------------------------------------------------------------------
-def load_spec(path: str) -> dict:
+def _read_any(path: str):
     with open(path, "r", encoding="utf-8") as f:
         text = f.read()
-    if path.lower().endswith((".yaml", ".yml")) or not text.lstrip().startswith("{"):
+    if path.lower().endswith((".yaml", ".yml")) or not text.lstrip()[:1] in ("{", "["):
         try:
             import yaml  # type: ignore
         except ImportError:
             sys.exit("This spec is YAML. Install PyYAML first: pip install pyyaml")
         return yaml.safe_load(text)
     return json.loads(text)
+
+
+def _mcp_tools(doc):
+    """Return the list of MCP tools in doc, or None if doc is not an MCP tool list.
+    Accepts a tools/list result ({"tools": [...]}), a JSON-RPC response ({"result": {"tools": [...]}}),
+    a bare list of tools, or one tool ({"name", "inputSchema"})."""
+    if isinstance(doc, dict) and isinstance(doc.get("result"), dict):
+        doc = doc["result"]
+    if isinstance(doc, dict) and isinstance(doc.get("tools"), list) and "paths" not in doc:
+        doc = doc["tools"]
+    if isinstance(doc, dict) and "name" in doc and ("inputSchema" in doc or "input_schema" in doc):
+        doc = [doc]
+    if isinstance(doc, list) and doc and all(isinstance(t, dict) and "name" in t for t in doc):
+        return doc
+    return None
+
+
+def mcp_to_openapi(tools, title="MCP server") -> dict:
+    """Turn MCP tools into a minimal OpenAPI document (one POST /tools/<name> per tool), so every
+    check that reads OpenAPI also reads MCP: tool name -> operationId, title -> summary,
+    description -> description, inputSchema -> JSON request body."""
+    paths = {}
+    for t in tools:
+        name = str(t["name"])
+        ann = t.get("annotations") or {}
+        title_ = t.get("title") or ann.get("title") or ""
+        op = {"operationId": name, "summary": title_, "description": t.get("description") or ""}
+        schema = t.get("inputSchema") or t.get("input_schema")
+        if isinstance(schema, dict):
+            op["requestBody"] = {"required": True, "content": {"application/json": {"schema": schema}}}
+        op["responses"] = {"200": {"description": "Tool result"}}
+        paths["/tools/" + name] = {"post": op}
+    return {"openapi": "3.0.0", "info": {"title": title, "version": "mcp"}, "paths": paths,
+            "x-toolclash-source": "mcp"}
+
+
+def load_spec(path: str) -> dict:
+    """Load an OpenAPI spec (JSON/YAML) or MCP tools: a tools/list JSON file, or a directory of
+    one-tool JSON files (e.g. a server's tool snapshots)."""
+    if os.path.isdir(path):
+        tools = []
+        for fn in sorted(os.listdir(path)):
+            if fn.lower().endswith((".json", ".snap")):
+                found = _mcp_tools(_read_any(os.path.join(path, fn)))
+                if found:
+                    tools.extend(found)
+        if not tools:
+            sys.exit(f"No MCP tool JSON files found in {path}")
+        return mcp_to_openapi(tools, os.path.basename(os.path.normpath(path)))
+    doc = _read_any(path)
+    tools = _mcp_tools(doc)
+    if tools is not None:
+        return mcp_to_openapi(tools, os.path.basename(path))
+    return doc
 
 
 class Resolver:
@@ -368,9 +425,14 @@ class Scorer:
         cats = {}
         score = 0.0
         weight_used = 0.0
+        # MCP tools have no HTTP responses, error codes or auth schemes: score only what applies
+        skip = MCP_SKIP if self.spec.get("x-toolclash-source") == "mcp" else set()
+        if skip:
+            for k in [k for k in self.fails if CHECKS.get(k, {}).get("cat") in skip]:
+                del self.fails[k]
         for cat, w in CATEGORY_WEIGHTS.items():
             t = self.total[cat]
-            if t <= 0:
+            if t <= 0 or cat in skip:
                 continue
             pct = max(0.0, self.passed[cat]) / t
             cats[cat] = round(pct * 100, 1)

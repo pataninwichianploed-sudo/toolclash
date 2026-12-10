@@ -92,6 +92,28 @@ def signature(c) -> frozenset:
     return frozenset(out)
 
 
+ACTION = {}
+for _cls, _words in {
+        "read": "get gets list lists retrieve retrieves fetch fetches read reads show shows find finds search "
+                "searches query queries lookup download downloads export exports check checks count counts",
+        "create": "create creates add adds new insert inserts make makes register registers upload uploads post",
+        "update": "update updates edit edits modify modifies change changes patch patches replace replaces set "
+                  "sets rename renames",
+        "delete": "delete deletes remove removes destroy destroys erase erases drop drops revoke revokes "
+                  "unregister purge purges"}.items():
+    for _w in _words.split():
+        ACTION[_w] = _cls
+
+
+def action(c):
+    """The kind of action the tool's title starts with (read/create/update/delete), or None.
+    Two tools whose titles start with different kinds ("Get X" vs "Update X") are told apart by
+    their first word, so a high text similarity between them is not a clash."""
+    title = c["summary"] or c["description"]
+    w = WORD.findall(title.lower()[:60])
+    return ACTION.get(w[0]) if w else None
+
+
 def pairs_above(vecs, threshold, allow):
     index = defaultdict(list)
     for i, v in enumerate(vecs):
@@ -192,6 +214,9 @@ def analyse(specs, within=0.80, cross=0.65):
         if (i, j) in seen:
             continue
         same = tools[i][0] == tools[j][0]
+        ai, aj = action(tools[i][1]), action(tools[j][1])
+        if ai and aj and ai != aj:
+            continue  # "Get X" vs "Update X": the first word already tells them apart
         if s >= (within if same else cross):
             found.append((i, j, s, "near"))
     # 3) across APIs: same action + object in the title, even with different words
