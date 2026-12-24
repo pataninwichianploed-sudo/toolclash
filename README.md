@@ -64,6 +64,16 @@ toolclash score a.json                                 # static agent-readiness 
 toolclash test multiscore pack.after.md.key.json answers.jsonl   # score an LLM's answers to a pack
 ```
 
+### MCP servers
+
+Every command also reads MCP tools: save a server's `tools/list` result as JSON (`{"tools": [...]}`, a JSON-RPC
+response, or a bare list), or point at a directory of one-tool JSON files such as a server's tool snapshots.
+Tool name becomes the id, `title` (or `annotations.title`) the summary, `description` the description.
+
+```sh
+toolclash collisions my-server-tools.json::mine other-server/__toolsnaps__::other
+```
+
 ### What counts as a clash
 
 | Kind | Example | Severity |
@@ -98,8 +108,7 @@ Paste `pack.before.md` and `pack.after.md` into any chat model, save its JSON-li
 
 ## Status
 
-v0.1, early. Known gaps: no MCP server input yet (OpenAPI only), cross-API clashes are warnings only, the rewrite is
-template-based. Issues and PRs welcome.
+v0.1, early. Known gaps: cross-API clashes are warnings only, the rewrite is template-based. Issues and PRs welcome.
 
 ## ภาษาไทย (สรุปสั้น)
 

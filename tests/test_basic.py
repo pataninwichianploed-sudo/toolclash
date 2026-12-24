@@ -44,6 +44,40 @@ class TestToolclash(unittest.TestCase):
             with open(os.path.join(d, "fixes.json")) as f:
                 json.load(f)
 
+    def test_mcp_tools_input(self):
+        tools = {"tools": [
+            {"name": "add_sub_issue", "description": "Add a sub-issue to a parent issue.",
+             "inputSchema": {"type": "object", "properties": {"sub_issue_id": {"type": "integer"}}}},
+            {"name": "sub_issue_write", "description": "Add a sub-issue to a parent issue.",
+             "inputSchema": {"type": "object", "properties": {"method": {"type": "string"}}}},
+            {"name": "get_me", "annotations": {"title": "Get my user profile"}, "description": "Get the authenticated user.",
+             "inputSchema": {"type": "object"}},
+        ]}
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "tools.json")
+            with open(path, "w") as f:
+                json.dump(tools, f)
+            n, pairs = col.analyse([(path, "mcp")])
+            self.assertEqual(n, 3)
+            self.assertEqual(pairs[0]["severity"], "critical")
+            self.assertEqual({pairs[0]["a"]["op"], pairs[0]["b"]["op"]}, {"add_sub_issue", "sub_issue_write"})
+            # a directory of one-tool files (e.g. tool snapshots) works too
+            os.mkdir(os.path.join(d, "snaps"))
+            for t in tools["tools"]:
+                with open(os.path.join(d, "snaps", t["name"] + ".snap"), "w") as f:
+                    json.dump(t, f)
+            self.assertEqual(col.analyse([(os.path.join(d, "snaps"), "mcp")])[0], 3)
+
+    def test_different_actions_are_not_a_clash(self):
+        spec = {"openapi": "3.0.0", "info": {"title": "t", "version": "1"}, "paths": {
+            "/cfg": {"get": {"operationId": "getCfg", "summary": "Gets project's storage config"},
+                     "patch": {"operationId": "updateCfg", "summary": "Updates project's storage config"}}}}
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "s.json")
+            with open(path, "w") as f:
+                json.dump(spec, f)
+            self.assertEqual(col.analyse([(path, "s")])[1], [])
+
 
 if __name__ == "__main__":
     unittest.main()
